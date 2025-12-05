@@ -8,7 +8,7 @@ This repo contains code to train and evaluate **4 CNN-based architectures** (plu
 3. **Architecture 3 – 29-channel ResNet** (inflated conv1 to 29 channels)
 4. **Architecture 4 – Marker-wise feature extraction + SPCA + SVM**
 
-For each architecture, we typically:
+For each architecture, typically:
 
 * Train **pre-BCG** and **post-BCG** models separately
 * Use **two different target columns**:
