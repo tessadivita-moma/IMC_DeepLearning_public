@@ -189,10 +189,23 @@ class BioMaskedMixer(nn.Module):
         y = self.bn(y)
         return self.act(y)
 
-# NOTE: you still need to define EPI, LYM, MYE somewhere:
-# EPI = [ ... indices of epithelial markers ... ]
-# LYM = [ ... indices of lymphoid markers ... ]
-# MYE = [ ... indices of myeloid markers ... ]
+MARKERS = ['CD14(ND143)','EPCAM(ND144)','CD11B(ND146)','CD16(SM147)','PANCYTOKERATIN(ND148)',
+           'XCR1(SM149)','HLAE(EU151)','GZMB(SM152)','TIM3(SM154)','FOXP3(GD155)','CD4(GD156)',
+           'HLAC(GD158)','CD68(TB159)','NKG2A(GD160)','NKP46(DY161)','CD8A(DY162)','ZM008LLT1(DY163)',
+           'IFGAMMA(DY164)','PD1(HO165)','PDL1(ER166)','CD39(ER167)','KI67(ER168)','CD73(TM169)',
+           'CD3(YB170)','GATA3(YB171)','CXCL13(YB172)','CD103(YB173)','CD66B(YB174)','DNA1(IR191)']
+IDX = {m:i for i,m in enumerate(MARKERS)}
+
+EPI = [IDX['EPCAM(ND144)'], IDX['PANCYTOKERATIN(ND148)']]
+LYM = [IDX['CD3(YB170)'], IDX['CD4(GD156)'], IDX['CD8A(DY162)'], IDX['FOXP3(GD155)'],
+       IDX['GZMB(SM152)'], IDX['PD1(HO165)'], IDX['TIM3(SM154)'], IDX['CD103(YB173)'],
+       IDX['GATA3(YB171)'], IDX['CXCL13(YB172)'], IDX['NKP46(DY161)'], IDX['NKG2A(GD160)'],
+       IDX['IFGAMMA(DY164)']]
+MYE = [IDX['CD14(ND143)'], IDX['CD11B(ND146)'], IDX['CD16(SM147)'], IDX['CD68(TB159)'],
+       IDX['XCR1(SM149)'], IDX['CD66B(YB174)'], IDX['HLAE(EU151)'], IDX['HLAC(GD158)']]
+REG = [IDX['CD39(ER167)'], IDX['CD73(TM169)'], IDX['PDL1(ER166)']]
+DNA = [IDX['DNA1(IR191)']]
+PROLIF = [IDX['KI67(ER168)']]
 
 # ==== EXTRA CONFIG ====
 PATCH_SIZE = 448   # network sees PATCH_SIZE x PATCH_SIZE patches
